@@ -1,9 +1,9 @@
-import { Rubik } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { getSettings } from "@/lib/settings";
 import { inTown, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const rubik = Rubik({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font" });
+const figtree = Figtree({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font" });
 
 export async function generateMetadata() {
   const s = await getSettings();
@@ -28,15 +28,15 @@ function on(c) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#17110f" : "#ffffff";
 }
 
-export const viewport = { themeColor: "#da1123" };
+export const viewport = { themeColor: "#c50417" };
 
 export default async function RootLayout({ children }) {
   const s = await getSettings();
-  const brand = hex(s.colorBrand, "#da1123");
+  const brand = hex(s.colorBrand, "#c50417");
   const ink = hex(s.colorInk, "#17110f");
   const vars = { "--brand": brand, "--on-brand": on(brand), "--ink": ink, "--on-ink": on(ink), "--silver": hex(s.colorSilver, "#e4e5e8") };
   return (
-    <html lang="it" className={rubik.variable} style={vars} data-scroll-behavior="smooth">
+    <html lang="it" className={figtree.variable} style={vars} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

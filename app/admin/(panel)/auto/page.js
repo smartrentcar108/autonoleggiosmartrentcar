@@ -14,7 +14,8 @@ function CarForm({ car = {} }) {
       <input type="hidden" name="id" value={car.id || ""} />
       <div className="grid">
         {field("name", "Marca e modello", { required: true })}
-        {field("category", "Categoria")}
+        {field("category", "Categoria (City car, Compatta, SUV o Premium)", { list: "categorie" })}
+        <datalist id="categorie"><option value="City car" /><option value="Compatta" /><option value="SUV" /><option value="Premium" /></datalist>
         {field("seats", "Posti", { type: "number", min: 1, max: 9 })}
         {field("transmission", "Cambio")}
         {field("fuel", "Alimentazione")}

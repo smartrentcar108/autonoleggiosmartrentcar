@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { book } from "@/app/(site)/actions";
 
-export default function BookingForm({ cars, today, initialCar }) {
+export default function BookingForm({ cars, today, initialCar, initialFrom = "", initialTo = "" }) {
   const [state, action, pending] = useActionState(book, {});
   const v = state.values || {};
-  const [from, setFrom] = useState("");
+  const [from, setFrom] = useState(initialFrom);
 
   if (state.done) {
     return (
@@ -27,13 +27,13 @@ export default function BookingForm({ cars, today, initialCar }) {
         </select>
       </label>
       <label className="day">Giorno di ritiro
-        <input type="date" name="from" min={today} required defaultValue={v.from} onChange={(e) => setFrom(e.target.value)} />
+        <input type="date" name="from" min={today} required defaultValue={v.from || initialFrom} onChange={(e) => setFrom(e.target.value)} />
       </label>
       <label className="time">Ora
         <input type="time" name="fromTime" required defaultValue={v.fromTime || "10:00"} />
       </label>
       <label className="day">Giorno di riconsegna
-        <input type="date" name="to" min={from || v.from || today} required defaultValue={v.to} />
+        <input type="date" name="to" min={from || v.from || today} required defaultValue={v.to || initialTo} />
       </label>
       <label className="time">Ora
         <input type="time" name="toTime" required defaultValue={v.toTime || "10:00"} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Brand from "@/components/Brand";
 import Hours from "@/components/Hours";
+import SiteNav from "@/components/SiteNav";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { getSettings } from "@/lib/settings";
 import { telLink, waLink } from "@/lib/format";
@@ -19,11 +20,7 @@ export default async function SiteLayout({ children }) {
       <header className="top">
         <div className="wrap top-in">
           <Link href="/" className="brand-link"><Brand settings={s} /></Link>
-          <nav aria-label="Principale">
-            <Link href="/">Home</Link>
-            <Link href="/auto">Le auto</Link>
-            <Link href="/contatti">Contatti</Link>
-          </nav>
+          <SiteNav />
           <a className="top-wa" href={wa} target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp</a>
         </div>
       </header>
@@ -48,7 +45,7 @@ export default async function SiteLayout({ children }) {
           </div>
           <div>
             <h2>Link</h2>
-            <p><Link href="/auto">Le auto</Link><br /><Link href="/contatti">Contatti</Link><br /><Link href="/privacy">Privacy e cookie</Link><br /><Link href="/admin">Area riservata</Link></p>
+            <p><Link href="/auto">Le auto</Link><br /><Link href="/tariffe">Tariffe</Link><br /><Link href="/chi-siamo">Chi siamo</Link><br /><Link href="/contatti">Contatti</Link><br /><Link href="/privacy">Privacy e cookie</Link><br /><Link href="/admin">Area riservata</Link></p>
           </div>
         </div>
       </footer>

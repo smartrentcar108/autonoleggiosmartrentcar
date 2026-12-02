@@ -17,7 +17,7 @@ export default async function Contact() {
   const place = encodeURIComponent(`${s.name} ${s.address} ${s.city}`);
   return (
     <>
-      <div className="page-head photo-sicilia"><div className="wrap"><h1>Contatti{inTown(s)}</h1><p>{s.about}</p></div></div>
+      <div className="page-head"><div className="wrap"><p className="eyebrow">Parla con noi</p><h1>Contatti<em>{inTown(s)}</em></h1><p>{s.about}</p></div></div>
       <section className="wrap block two">
         <div className="card">
           <h2>Parla con noi</h2>

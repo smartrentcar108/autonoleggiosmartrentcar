@@ -1,56 +1,74 @@
 import Link from "next/link";
 import { preload } from "react-dom";
 import BookingForm from "@/components/BookingForm";
-import CarCard from "@/components/CarCard";
+import Heading, { Accent } from "@/components/Heading";
 import Icon from "@/components/Icon";
-import Slider from "@/components/Slider";
+import Mosaic from "@/components/Mosaic";
+import SearchBar from "@/components/SearchBar";
+import Values from "@/components/Values";
+import { CATEGORIES } from "@/lib/categories";
 import { getCars, getSettings } from "@/lib/settings";
-import { todayRome, waLink } from "@/lib/format";
+import { todayRome } from "@/lib/format";
+import { inTown, place } from "@/lib/site";
 
-export const metadata = { alternates: { canonical: "/" } };
+export async function generateMetadata() {
+  const s = await getSettings();
+  return { title: { absolute: `${s.name}${inTown(s)} | ${s.tagline}` }, alternates: { canonical: "/" } };
+}
+
+const FEATURES = [["calendar", "Prenotazione", "rapida"], ["shield", "Massima", "sicurezza"], ["pin", "Assistenza", "dedicata"]];
 
 export default async function Home() {
-  preload("/foto/hero.jpg", { as: "image", fetchPriority: "high" });
+  preload("/foto/hero-auto.webp", { as: "image", fetchPriority: "high" });
   const [s, cars] = await Promise.all([getSettings(), getCars()]);
-  const slides = [
-    { photo: "hero", title: s.heroTitle, text: s.heroText, href: "#prenota", cta: "Prenota ora" },
-    { photo: "guida", title: "Parti quando vuoi", text: "Scegli giorni e orari: ti confermiamo noi la disponibilità.", href: "/auto", cta: "Guarda le auto" },
-    { photo: "sicilia", title: "La Sicilia al tuo ritmo", text: "Per lavoro, vacanze o quando la tua auto è ferma.", href: waLink(s.whatsapp, "Ciao, vorrei informazioni su un noleggio."), cta: "Scrivici su WhatsApp" },
-  ];
+  const today = todayRome();
   return (
     <>
-      <Slider slides={slides} />
-
-      <section className="block grey center">
-        <div className="wrap">
-          <h2 className="title">Chi siamo</h2>
-          <p className="lead">{s.about}</p>
-          <ul className="values">
-            <li><span className="badge-icon"><Icon name="calendar" /></span><h3>Prenotazione semplice</h3><p>Bastano nome, telefono e le date. Nessun pagamento online.</p></li>
-            <li><span className="badge-icon"><Icon name="chat" /></span><h3>Contatto diretto</h3><p>Parli con noi al telefono o su WhatsApp, senza centralini.</p></li>
-            <li><span className="badge-icon"><Icon name="shield" /></span><h3>Condizioni chiare</h3><p>{s.conditions}</p></li>
+      <section className="hero">
+        <img className="hero-car" src="/foto/hero-auto.webp" width={952} height={400} alt={`Auto a noleggio${inTown(s)}, sullo sfondo l'Etna`} />
+        <div className="wrap hero-text">
+          <p className="eyebrow">{s.tagline}{inTown(s)}</p>
+          <h1><Accent text={s.heroTitle.replace("'", "’")} words={3} /></h1>
+          <p>{s.heroText}</p>
+          <ul>
+            {FEATURES.map(([icon, a, b]) => <li key={a}><Icon name={icon} /><span>{a}<br />{b}</span></li>)}
           </ul>
         </div>
       </section>
 
-      <section className="mosaic">
-        <div className="tile"><span className="tile-bg photo-chiavi" /><span>Ritiri le chiavi</span></div>
-        <div className="tile tile-big"><span className="tile-bg photo-sicilia" /><span>Il tuo viaggio comincia qui</span></div>
-        <div className="tile"><span className="tile-bg photo-guida" /><span>E sei in strada</span></div>
-      </section>
+      <div className="wrap"><SearchBar town={place(s).town} today={today} /></div>
 
-      <section className="block center">
+      <section className="fleet">
         <div className="wrap">
-          <h2 className="title">Le nostre auto</h2>
-          <div className="cars">{cars.slice(0, 3).map((c) => <CarCard key={c.id} car={c} />)}</div>
-          <p className="more"><Link className="btn btn-ink" href="/auto">Tutte le auto</Link></p>
+          <Heading eyebrow="Il nostro parco auto" title="Scegli il veicolo perfetto per te" text="Un'ampia selezione di auto per ogni esigenza, dal viaggio in città ai lunghi spostamenti." />
+          <ul className="categories">
+            {CATEGORIES.map((c) => (
+              <li key={c.id}>
+                <Link href={`/auto?cat=${c.id}`}>
+                  <img src={`/foto/cat-${c.id}.webp`} width={300} height={112} alt={`Noleggio ${c.name}${inTown(s)}`} loading="lazy" />
+                  <span><b>{c.name}</b><small>{c.text}</small></span>
+                  <i aria-hidden="true"><Icon name="arrow" /></i>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
+      <section className="block grey">
+        <div className="wrap">
+          <Heading eyebrow="Perché sceglierci" title="Noleggiare qui è semplice" words={1} text={s.about} />
+          <Values conditions={s.conditions} />
+        </div>
+      </section>
+
+      <Mosaic />
+
       <section className="split" id="prenota">
         <div className="split-form">
-          <h2 className="title left">Prenota online</h2>
-          <BookingForm cars={cars.map(({ id, name }) => ({ id, name }))} today={todayRome()} />
+          <p className="eyebrow">Prenota online</p>
+          <h2>Richiedi la <em>tua auto</em></h2>
+          <BookingForm cars={cars.map(({ id, name }) => ({ id, name }))} today={today} />
         </div>
         <div className="split-photo photo-chiavi" />
       </section>
