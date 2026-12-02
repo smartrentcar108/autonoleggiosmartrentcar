@@ -1,0 +1,8 @@
+Foto del sito (JPG orizzontali, circa 2000 px di larghezza), con questi nomi:
+
+hero.jpg     copertina: auto scura su fondo nero
+chiavi.jpg   consegna delle chiavi
+guida.jpg    mano al volante
+sicilia.jpg  paesaggio siciliano
+
+Se un file manca, al suo posto resta uno sfondo scuro.
