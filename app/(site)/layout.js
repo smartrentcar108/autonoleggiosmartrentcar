@@ -13,6 +13,8 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      {/* Intro all'apertura: solo CSS, il layout non si ricrea cambiando pagina */}
+      <div className="intro" aria-hidden="true"><Brand settings={s} /><span /></div>
       <a className="skip" href="#contenuto">Vai al contenuto</a>
       <header className="top">
         <div className="wrap top-in">

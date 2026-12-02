@@ -2,6 +2,7 @@ import Link from "next/link";
 import { preload } from "react-dom";
 import BookingForm from "@/components/BookingForm";
 import CarCard from "@/components/CarCard";
+import Icon from "@/components/Icon";
 import Slider from "@/components/Slider";
 import { getCars, getSettings } from "@/lib/settings";
 import { todayRome, waLink } from "@/lib/format";
@@ -25,17 +26,17 @@ export default async function Home() {
           <h2 className="title">Chi siamo</h2>
           <p className="lead">{s.about}</p>
           <ul className="values">
-            <li><h3>Prenotazione semplice</h3><p>Bastano nome, telefono e le date. Nessun pagamento online.</p></li>
-            <li><h3>Contatto diretto</h3><p>Parli con noi al telefono o su WhatsApp, senza centralini.</p></li>
-            <li><h3>Condizioni chiare</h3><p>{s.conditions}</p></li>
+            <li><span className="badge-icon"><Icon name="calendar" /></span><h3>Prenotazione semplice</h3><p>Bastano nome, telefono e le date. Nessun pagamento online.</p></li>
+            <li><span className="badge-icon"><Icon name="chat" /></span><h3>Contatto diretto</h3><p>Parli con noi al telefono o su WhatsApp, senza centralini.</p></li>
+            <li><span className="badge-icon"><Icon name="shield" /></span><h3>Condizioni chiare</h3><p>{s.conditions}</p></li>
           </ul>
         </div>
       </section>
 
       <section className="mosaic">
-        <div className="tile photo-chiavi"><span>Ritiri le chiavi</span></div>
-        <div className="tile tile-big photo-sicilia"><span>Il tuo viaggio comincia qui</span></div>
-        <div className="tile photo-guida"><span>E sei in strada</span></div>
+        <div className="tile"><span className="tile-bg photo-chiavi" /><span>Ritiri le chiavi</span></div>
+        <div className="tile tile-big"><span className="tile-bg photo-sicilia" /><span>Il tuo viaggio comincia qui</span></div>
+        <div className="tile"><span className="tile-bg photo-guida" /><span>E sei in strada</span></div>
       </section>
 
       <section className="block center">

@@ -19,7 +19,7 @@ export default async function Contact() {
     <>
       <div className="page-head photo-sicilia"><div className="wrap"><h1>Contatti{inTown(s)}</h1><p>{s.about}</p></div></div>
       <section className="wrap block two">
-        <div>
+        <div className="card">
           <h2>Parla con noi</h2>
           <dl className="contacts">
             <dt>Telefono</dt><dd><a href={telLink(s.phone)}>{s.phone}</a></dd>
@@ -29,7 +29,7 @@ export default async function Contact() {
           </dl>
           <p><a className="btn btn-brand" href={`https://www.google.com/maps/search/?api=1&query=${place}`} target="_blank" rel="noopener">Apri in Google Maps</a></p>
         </div>
-        <div>
+        <div className="card">
           <h2>Orari</h2>
           <Hours settings={s} />
         </div>

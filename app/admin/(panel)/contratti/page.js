@@ -25,7 +25,7 @@ export default async function Contracts({ searchParams }) {
         <Link className="btn btn-line" href="/admin/contratti/modelli">Modelli</Link>
       </div>
       <h2>Cerca</h2>
-      <form className="grid" method="get" key={`${name}|${from}|${to}`}>
+      <form className="panel grid" method="get" key={`${name}|${from}|${to}`}>
         <label>Nome del cliente<input name="nome" defaultValue={name} /></label>
         <label>Dal giorno<input type="date" name="dal" defaultValue={from} /></label>
         <label>Al giorno<input type="date" name="al" defaultValue={to} /></label>

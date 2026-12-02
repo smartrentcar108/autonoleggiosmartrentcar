@@ -1,6 +1,8 @@
 import { ConfirmButton, PhotoInput } from "@/components/AdminUI";
+import CarLine from "@/components/CarLine";
 import { requireAdmin } from "@/lib/auth";
 import { getCars } from "@/lib/settings";
+import { euro } from "@/lib/format";
 import { deleteCar, saveCar } from "../../actions";
 
 function CarForm({ car = {} }) {
@@ -38,8 +40,12 @@ export default async function AdminCars({ searchParams }) {
       {q.salvato && <p className="saved" role="status">Salvato.</p>}
       <details className="panel"><summary>Aggiungi un&apos;auto</summary><CarForm /></details>
       {cars.map((c) => (
-        <details className="panel" key={c.id}>
-          <summary>{c.name}{c.plate && `, ${c.plate}`}{!c.active && " (nascosta)"}</summary>
+        <details className="panel car-row" key={c.id}>
+          <summary>
+            <span className="mini">{c.image_id ? <img src={`/media/${c.image_id}`} alt="" /> : <CarLine />}</span>
+            <span>{c.name}<small>{[c.plate, c.price_per_day ? `${euro(c.price_per_day)} al giorno` : "Prezzo su richiesta"].filter(Boolean).join(" · ")}</small></span>
+            {!c.active && <span className="pill">nascosta</span>}
+          </summary>
           <CarForm car={c} />
           <form action={deleteCar} className="actions">
             <input type="hidden" name="id" value={c.id} />

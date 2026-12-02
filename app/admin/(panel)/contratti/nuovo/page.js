@@ -37,7 +37,7 @@ export default async function NewContract({ searchParams }) {
         <div><button className="btn btn-line">Usa questo modello</button></div>
       </form>
       <h2>Dati del cliente</h2>
-      <form action={createContract} key={`${template.id}-${bookingId}`}>
+      <form className="panel" action={createContract} key={`${template.id}-${bookingId}`}>
         <input type="hidden" name="template" value={template.id} />
         <div className="grid">
           {keys.map((k) => {

@@ -13,7 +13,7 @@ export default async function AdminHours({ searchParams }) {
       <h1>Orari</h1>
       {q.salvato && <p className="saved" role="status">Salvato.</p>}
       <p>Lascia vuote le caselle per i momenti di chiusura. Per un orario continuato compila solo le prime due. Le prenotazioni online accettano solo orari di apertura.</p>
-      <form action={saveHours} key={JSON.stringify([s.hours, s.closedDates])}>
+      <form className="panel" action={saveHours} key={JSON.stringify([s.hours, s.closedDates])}>
         {DAYS.map((day, i) => (
           <div className="hours-row" key={day}>
             <strong>{day}</strong>

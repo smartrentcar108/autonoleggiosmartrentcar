@@ -12,7 +12,7 @@ export default async function AdminSite({ searchParams }) {
     <>
       <h1>Informazioni sito</h1>
       {q.salvato && <p className="saved" role="status">Salvato. Le modifiche sono già sul sito.</p>}
-      <form action={saveSite} key={JSON.stringify(s)}>
+      <form className="panel" action={saveSite} key={JSON.stringify(s)}>
         <h2>Logo e colori</h2>
         <LogoAndColors brand={s.colorBrand} ink={s.colorInk} silver={s.colorSilver} current={s.logoId ? `/media/${s.logoId}` : ""} />
         <h2>Attività e contatti</h2>
