@@ -51,7 +51,8 @@ p{margin:0 0 1em;max-width:65ch}
 .top nav a{text-decoration:none;font-weight:600;font-size:1.05rem;padding:.35rem .1rem;border-bottom:2px solid transparent;transition:border-color .2s}
 .top nav a:hover{border-color:rgb(255 255 255/.55)}
 .top nav a[aria-current="page"]{border-color:#fff;font-style:italic;font-weight:800}
-.lang{font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:10px;padding:.35rem .6rem;line-height:1.2}
+.lang{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:10px;padding:.35rem .6rem;line-height:1.2}
+.lang svg{width:1.5rem;height:1rem;border-radius:3px;flex:none}
 .lang:hover{border-color:#fff}
 .top-wa{display:inline-flex;align-items:center;gap:.5rem;min-height:2.8rem;padding:.55rem 1.4rem;border-radius:14px;background:#fff;color:#0f6a32;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .top-wa:hover{transform:translateY(-2px)}
@@ -229,6 +230,7 @@ label.check,.ticket label.check{flex-direction:row;align-items:center;gap:.6rem;
 .stats span{color:var(--muted);font-size:.92rem}
 .stats .hot a{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .stats .hot span{color:inherit}
+.push{margin-bottom:1rem}.push p{margin:.5rem 0 0}.push .actions{margin-top:.6rem}
 .bookings{display:grid;gap:1rem;padding:0;margin:0;list-style:none}
 .booking{background:#fff;border:1px solid var(--line);border-left:6px solid var(--tone,#a39b97);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
 .booking-nuova{--tone:#d97a00}.booking-confermata{--tone:var(--ok)}
@@ -325,6 +327,7 @@ details[open] summary{margin-bottom:1.2rem}
   .wa-float span{display:none}
   .wa-float{padding:.85rem}
 }
+@media (max-width:480px){.lang{gap:.25rem;padding:.3rem .4rem;font-size:.8rem}.lang svg{width:1.1rem;height:.74rem}.top-in{column-gap:.5rem}}
 @media (max-width:360px){
   .logo{height:54px}
   .top-in{gap:.6rem}

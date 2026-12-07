@@ -39,6 +39,7 @@ create table if not exists bookings (
 
 alter table cars add column if not exists description_en text not null default '';
 alter table bookings add column if not exists lang text not null default 'it';
+alter table bookings add column if not exists total numeric(8,2);
 
 create table if not exists contract_templates (
   id integer generated always as identity primary key,
@@ -55,6 +56,9 @@ create table if not exists contracts (
   body text not null,
   created_at timestamptz not null default now()
 );
+
+create table if not exists push_subscriptions (endpoint text primary key, data jsonb not null);
+alter table push_subscriptions enable row level security;
 
 create table if not exists login_attempts (ip text not null, at timestamptz not null default now());
 

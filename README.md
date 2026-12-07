@@ -30,7 +30,14 @@ I progetti Supabase gratuiti vanno in pausa dopo un periodo di inattività.
 
 ## Lingue e notifiche
 - Italiano su `/`, inglese su `/en`. I testi inglesi si modificano in *Informazioni sito* e nelle schede auto.
-- Notifiche automatiche su WhatsApp: vedi `WHATSAPP.md`.
+- Invio automatico su WhatsApp (facoltativo, serve un account Business di Meta): vedi `WHATSAPP.md`.
+
+## Notifiche sul telefono del titolare
+1. Apri `/admin` sul telefono (Android: Chrome; iPhone: Safari, iOS 16.4 o successivo) ed entra.
+2. Installa l'app: Chrome, menu ⋮ > *Installa app* o *Aggiungi a schermata Home*; Safari, *Condividi* > *Aggiungi alla schermata Home*.
+3. Apri l'app dall'icona, tocca **Attiva notifiche** e poi **Invia notifica di prova**.
+
+Le notifiche arrivano anche con l'app chiusa. Vanno attivate su ogni telefono che deve riceverle.
 
 ## Prima di consegnare
 - Informazioni sito: aggiungi CAP e città, controlla P.IVA, testi e orari (il logo è già inserito: `public/logo.webp`).
@@ -45,6 +52,6 @@ I progetti Supabase gratuiti vanno in pausa dopo un periodo di inattività.
 - Chiedi recensioni ai clienti dopo la riconsegna.
 
 ## Limiti
-- Le notifiche WhatsApp partono solo dopo la configurazione descritta in `WHATSAPP.md`. Il sito non invia email.
+- I messaggi WhatsApp al cliente si inviano a mano dal pannello (testo già pronto). Il sito non invia email.
 - Solo le prenotazioni **confermate** bloccano le date di un'auto.
 - Una sola password per l'area riservata.

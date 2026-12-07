@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { ConfirmButton } from "@/components/AdminUI";
+import PushSetup from "@/components/PushSetup";
+import { vapidKeys } from "@/lib/push";
 import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { itDate, nowRome, waLink } from "@/lib/format";
 import { bookingMessage } from "@/lib/booking-message";
 import { render } from "@/lib/messages";
 import { setBookingStatus } from "../actions";
+
+// Apre WhatsApp con il messaggio già scritto: resta solo da premere Invio.
+const sendLink = (m) => waLink(m.phone, render(m.template, m.lang, m.params));
 
 const STATUS = { nuova: "In attesa di conferma", confermata: "Confermata", annullata: "Rifiutata o annullata" };
 
@@ -42,7 +47,8 @@ export default async function Bookings({ searchParams }) {
        (greatest(1, ceil(extract(epoch from (b.end_at - b.start_at)) / 86400))::int * c.price_per_day)::text as estimate
      from bookings b left join cars c on c.id = b.car_id
      order by (b.status = 'nuova') desc, b.start_at desc limit 200`);
-  const notified = q.wa ? await bookingMessage(Number(q.id) || 0, String(q.tot || "")) : null;
+  const notified = q.wa ? await bookingMessage(Number(q.id) || 0) : null;
+  const messages = new Map(await Promise.all(rows.filter((b) => b.status !== "nuova").map(async (b) => [b.id, await bookingMessage(b.id)])));
   const [n] = await query(
     `select
        (select count(*)::int from bookings where status = 'nuova') as nuove,
@@ -58,13 +64,14 @@ export default async function Bookings({ searchParams }) {
   return (
     <>
       <h1>Prenotazioni</h1>
+      <PushSetup publicKey={(await vapidKeys()).publicKey} />
       {q.errore === "occupata" && <p className="error" role="alert">Non confermata: la stessa auto ha già una prenotazione confermata in quei giorni.</p>}
       {notified && q.wa === "inviato" && <p className="saved" role="status">Messaggio WhatsApp inviato a {notified.name}.</p>}
       {notified && q.wa !== "inviato" && (
-        <p className="error" role="alert">
-          Stato aggiornato, ma il messaggio WhatsApp a {notified.name} <strong>non è partito</strong>.{" "}
-          <a href={waLink(notified.phone, render(notified.template, notified.lang, notified.params))} target="_blank" rel="noopener">Invialo a mano</a>
-        </p>
+        <div className="saved" role="status">
+          <p>Fatto. Ora avvisa {notified.name}: si apre WhatsApp con il messaggio già scritto, tu premi Invio.</p>
+          <a className="btn btn-wa" href={sendLink(notified)} target="_blank" rel="noopener">Invia messaggio su WhatsApp</a>
+        </div>
       )}
       <ul className="stats">
         {stats.map(([value, label, href, hot]) => (
@@ -89,6 +96,7 @@ export default async function Bookings({ searchParams }) {
             <div className="actions">
               {b.status !== "confermata" && <ConfirmForm id={b.id} estimate={b.estimate} />}
               {b.status === "nuova" && <StatusButton id={b.id} status="rifiuta" label="Rifiuta" />}
+              {messages.get(b.id) && <a className="btn btn-wa" href={sendLink(messages.get(b.id))} target="_blank" rel="noopener">Invia messaggio</a>}
               {b.status === "confermata" && <StatusButton id={b.id} status="annullata" label="Annulla" />}
               <Link className="btn btn-line" href={`/admin/contratti/nuovo?prenotazione=${b.id}`}>Contratto</Link>
               <StatusButton id={b.id} status="elimina" label="Elimina" />

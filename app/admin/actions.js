@@ -9,6 +9,7 @@ import { COMPANY, FIELDS, fill, placeholders } from "@/lib/contract-fields";
 import { itDate, todayRome } from "@/lib/format";
 import { bookingMessage } from "@/lib/booking-message";
 import { sendWhatsApp } from "@/lib/whatsapp";
+import { notifyOwner } from "@/lib/push";
 
 const text = (f, k, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
 const idOf = (f) => Number(f.get("id")) || 0;
@@ -25,10 +26,10 @@ export async function signOut() {
 }
 
 // Invia il messaggio al cliente e torna al pannello con l'esito.
-async function notifyCustomer(id, total) {
-  const m = await bookingMessage(id, total);
+async function notifyCustomer(id) {
+  const m = await bookingMessage(id);
   const sent = m && (await sendWhatsApp(m.phone, m.template, m.lang, m.params));
-  done(`/admin?wa=${sent ? "inviato" : "errore"}&id=${id}&tot=${encodeURIComponent(total)}`);
+  done(`/admin?wa=${sent ? "inviato" : "manuale"}&id=${id}`);
 }
 
 export async function setBookingStatus(form) {
@@ -43,11 +44,13 @@ export async function setBookingStatus(form) {
        where a.id = $1 and b.status = 'confermata' and b.start_at < a.end_at and b.end_at > a.start_at limit 1`, [id]);
     if (clash.length) done("/admin?errore=occupata");
     // "returning": un doppio clic non manda due messaggi
-    const changed = await query("update bookings set status = 'confermata' where id = $1 and status <> 'confermata' returning id", [id]);
-    if (changed.length) await notifyCustomer(id, text(form, "total", 12));
+    const total = Number(text(form, "total", 12).replace(",", "."));
+    const changed = await query("update bookings set status = 'confermata', total = $2 where id = $1 and status <> 'confermata' returning id",
+      [id, total > 0 && total < 100000 ? total : null]);
+    if (changed.length) await notifyCustomer(id);
   } else if (status === "rifiuta") {
     const changed = await query("update bookings set status = 'annullata' where id = $1 and status = 'nuova' returning id", [id]);
-    if (changed.length) await notifyCustomer(id, "");
+    if (changed.length) await notifyCustomer(id);
   } else if (status === "annullata") {
     await query("update bookings set status = 'annullata' where id = $1", [id]);
   }
@@ -156,4 +159,22 @@ export async function deleteContract(form) {
   await requireAdmin();
   await query("delete from contracts where id = $1", [idOf(form)]);
   done("/admin/contratti");
+}
+
+export async function savePush(sub) {
+  await requireAdmin();
+  const { endpoint, keys } = sub || {};
+  if (!String(endpoint).startsWith("https://") || !keys?.p256dh || !keys?.auth) return;
+  await query(
+    "insert into push_subscriptions (endpoint, data) values ($1, $2::text::jsonb) on conflict (endpoint) do update set data = excluded.data",
+    [endpoint, JSON.stringify({ endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } })]
+  );
+}
+export async function removePush(endpoint) {
+  await requireAdmin();
+  await query("delete from push_subscriptions where endpoint = $1", [String(endpoint)]);
+}
+export async function testPush() {
+  await requireAdmin();
+  return notifyOwner({ title: "Notifica di prova", body: "Le notifiche di Smart Rent Car funzionano." });
 }

@@ -29,6 +29,7 @@ const nextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     ] },
     { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
     { source: "/foto/:file*", headers: cache },
     { source: "/logo.webp", headers: cache },
     { source: "/og.jpg", headers: cache }];

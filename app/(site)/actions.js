@@ -5,6 +5,7 @@ import { getSettings } from "@/lib/settings";
 import { dayRanges, itDate, nowRome, waLink } from "@/lib/format";
 import { pick } from "@/lib/i18n";
 import { sendWhatsApp } from "@/lib/whatsapp";
+import { notifyOwner } from "@/lib/push";
 
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
@@ -51,8 +52,11 @@ export async function book(_prev, form) {
     "insert into bookings (car_id, car_name, start_at, end_at, name, phone, email, notes, lang) values ($1,$2,$3::text::timestamp,$4::text::timestamp,$5,$6,$7,$8,$9)",
     [car.id, car.name, start, end, v.name, v.phone, v.email, v.notes, lang]
   );
-  // Avviso al titolare, dopo la risposta: il cliente non aspetta WhatsApp.
-  after(() => sendWhatsApp(process.env.OWNER_WHATSAPP || settings.whatsapp, "nuova_richiesta", "it", [v.name, car.name, itDate(start), itDate(end), v.phone]));
+  // Avvisi al titolare, dopo la risposta: il cliente non li aspetta.
+  after(() => Promise.all([
+    notifyOwner({ title: "Nuova prenotazione", body: `${v.name}: ${car.name}, dal ${itDate(start)} al ${itDate(end)}` }),
+    sendWhatsApp(process.env.OWNER_WHATSAPP || settings.whatsapp, "nuova_richiesta", "it", [v.name, car.name, itDate(start), itDate(end), v.phone]),
+  ]));
   const message = t(`Ciao, sono ${v.name}. Ho richiesto ${car.name} dal ${itDate(start)} al ${itDate(end)}.`, `Hello, I am ${v.name}. I have requested ${car.name} from ${itDate(start)} to ${itDate(end)}.`);
   return { done: true, car: car.name, start: itDate(start), end: itDate(end), whatsapp: waLink(settings.whatsapp, message) };
 }

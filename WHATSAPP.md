@@ -1,7 +1,9 @@
-# Notifiche WhatsApp automatiche
+# Notifiche WhatsApp automatiche (facoltative, non attive)
+
+Oggi i messaggi si inviano a mano dal pannello. Questa guida serve solo se in futuro si vuole l'invio automatico.
 
 Usano la **WhatsApp Business Cloud API** di Meta. Finché non è configurata, il sito funziona
-lo stesso: il pannello avvisa che il messaggio non è partito e offre il link per inviarlo a mano.
+lo stesso: il pannello offre il pulsante per inviare il messaggio a mano.
 
 | Quando | Chi riceve | Modello |
 |---|---|---|

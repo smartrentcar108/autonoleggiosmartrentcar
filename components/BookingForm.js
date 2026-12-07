@@ -14,8 +14,8 @@ export default function BookingForm({ lang, cars, today, initialCar, initialFrom
     return (
       <div className="ticket ticket-done" role="status">
         <h3>{t("Richiesta inviata: in attesa di conferma", "Request sent: awaiting confirmation")}</h3>
-        <p>{state.car}, {t("dal", "from")} {state.start} {t("al", "to")} {state.end}. {t("Riceverai la nostra risposta su WhatsApp.", "We will reply to you on WhatsApp.")}</p>
-        <a className="btn btn-wa" href={state.whatsapp} target="_blank" rel="noopener">{t("Scrivici su WhatsApp", "Message us on WhatsApp")}</a>
+        <p>{state.car}, {t("dal", "from")} {state.start} {t("al", "to")} {state.end}. {t("Riceverai la nostra risposta su WhatsApp. Per avere risposta prima, avvisaci con un tocco.", "We will reply to you on WhatsApp. For a faster answer, let us know with one tap.")}</p>
+        <a className="btn btn-wa" href={state.whatsapp} target="_blank" rel="noopener">{t("Avvisaci su WhatsApp", "Notify us on WhatsApp")}</a>
       </div>
     );
   }
