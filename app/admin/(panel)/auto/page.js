@@ -23,6 +23,7 @@ function CarForm({ car = {} }) {
         {field("price_per_day", "Euro al giorno (vuoto: su richiesta)", { inputMode: "decimal" })}
         {field("position", "Ordine di comparsa", { type: "number" })}
         <label className="wide">Descrizione<textarea name="description" rows={2} defaultValue={car.description || ""} /></label>
+        <label className="wide">Descrizione in inglese<textarea name="description_en" rows={2} defaultValue={car.description_en || ""} /></label>
         <PhotoInput />
         {car.image_id && <img className="thumb" src={`/media/${car.image_id}`} alt="Foto attuale" />}
         <label className="check wide"><input type="checkbox" name="active" defaultChecked={car.active ?? true} /> Visibile e prenotabile sul sito</label>

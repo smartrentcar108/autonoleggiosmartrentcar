@@ -1,4 +1,5 @@
 :root{
+  --brand:#c50417;--on-brand:#fff;--ink:#17110f;--on-ink:#fff;--silver:#e4e5e8;
   --muted:#645e5c;--line:#e6e2e0;--ok:#17703a;--soft:#f6f4f3;--wa:#137a3b;
   --radius:16px;--radius-s:10px;
   --shadow:0 1px 2px rgb(23 17 15/.06),0 8px 24px rgb(23 17 15/.07);
@@ -50,6 +51,8 @@ p{margin:0 0 1em;max-width:65ch}
 .top nav a{text-decoration:none;font-weight:600;font-size:1.05rem;padding:.35rem .1rem;border-bottom:2px solid transparent;transition:border-color .2s}
 .top nav a:hover{border-color:rgb(255 255 255/.55)}
 .top nav a[aria-current="page"]{border-color:#fff;font-style:italic;font-weight:800}
+.lang{font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:10px;padding:.35rem .6rem;line-height:1.2}
+.lang:hover{border-color:#fff}
 .top-wa{display:inline-flex;align-items:center;gap:.5rem;min-height:2.8rem;padding:.55rem 1.4rem;border-radius:14px;background:#fff;color:#0f6a32;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .top-wa:hover{transform:translateY(-2px)}
 .top-wa svg{width:1.45rem;height:1.45rem}
@@ -236,6 +239,7 @@ label.check,.ticket label.check{flex-direction:row;align-items:center;gap:.6rem;
 .booking dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .booking .note{background:var(--soft);padding:.6rem .8rem;border-radius:var(--radius-s);max-width:none;overflow-wrap:anywhere}
 .booking .actions{margin:0;padding-top:1rem;border-top:1px solid var(--line)}
+.confirm{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}.confirm input{width:11rem}
 .pill{display:inline-block;padding:.2rem .8rem;border-radius:99px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:#eeebea;color:#554e4b}
 .pill-nuova{background:#fff0da;color:#8a4600}.pill-confermata{background:#e0f2e6;color:var(--ok)}
 .empty{text-align:center;color:var(--muted)}

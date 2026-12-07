@@ -7,6 +7,8 @@ import { getSettings, saveSettings, DEFAULTS } from "@/lib/settings";
 import { saveImage } from "@/lib/media";
 import { COMPANY, FIELDS, fill, placeholders } from "@/lib/contract-fields";
 import { itDate, todayRome } from "@/lib/format";
+import { bookingMessage } from "@/lib/booking-message";
+import { sendWhatsApp } from "@/lib/whatsapp";
 
 const text = (f, k, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
 const idOf = (f) => Number(f.get("id")) || 0;
@@ -22,6 +24,13 @@ export async function signOut() {
   redirect("/admin/login");
 }
 
+// Invia il messaggio al cliente e torna al pannello con l'esito.
+async function notifyCustomer(id, total) {
+  const m = await bookingMessage(id, total);
+  const sent = m && (await sendWhatsApp(m.phone, m.template, m.lang, m.params));
+  done(`/admin?wa=${sent ? "inviato" : "errore"}&id=${id}&tot=${encodeURIComponent(total)}`);
+}
+
 export async function setBookingStatus(form) {
   await requireAdmin();
   const status = text(form, "status");
@@ -33,7 +42,12 @@ export async function setBookingStatus(form) {
       `select 1 from bookings a join bookings b on b.car_id = a.car_id and b.id <> a.id
        where a.id = $1 and b.status = 'confermata' and b.start_at < a.end_at and b.end_at > a.start_at limit 1`, [id]);
     if (clash.length) done("/admin?errore=occupata");
-    await query("update bookings set status = 'confermata' where id = $1", [id]);
+    // "returning": un doppio clic non manda due messaggi
+    const changed = await query("update bookings set status = 'confermata' where id = $1 and status <> 'confermata' returning id", [id]);
+    if (changed.length) await notifyCustomer(id, text(form, "total", 12));
+  } else if (status === "rifiuta") {
+    const changed = await query("update bookings set status = 'annullata' where id = $1 and status = 'nuova' returning id", [id]);
+    if (changed.length) await notifyCustomer(id, "");
   } else if (status === "annullata") {
     await query("update bookings set status = 'annullata' where id = $1", [id]);
   }
@@ -48,16 +62,16 @@ export async function saveCar(form) {
     text(form, "name") || "Auto senza nome", text(form, "category"), parseInt(text(form, "seats"), 10) || null,
     text(form, "transmission"), text(form, "fuel"), text(form, "plate", 20).toUpperCase(),
     price > 0 && price < 100000 ? price : null, text(form, "description", 500),
-    Boolean(form.get("active")), parseInt(text(form, "position"), 10) || 0,
+    Boolean(form.get("active")), parseInt(text(form, "position"), 10) || 0, text(form, "description_en", 500),
   ];
   const image = await saveImage(form.get("image"));
   let carId = id;
   if (id) {
     await query(`update cars set name=$1, category=$2, seats=$3, transmission=$4, fuel=$5, plate=$6, price_per_day=$7,
-      description=$8, active=$9, position=$10 where id=$11`, [...values, id]);
+      description=$8, active=$9, position=$10, description_en=$11 where id=$12`, [...values, id]);
   } else {
-    [{ id: carId }] = await query(`insert into cars (name,category,seats,transmission,fuel,plate,price_per_day,description,active,position)
-      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`, values);
+    [{ id: carId }] = await query(`insert into cars (name,category,seats,transmission,fuel,plate,price_per_day,description,active,position,description_en)
+      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`, values);
   }
   if (image) {
     const [old] = await query("select image_id from cars where id = $1", [carId]);
@@ -83,18 +97,16 @@ export async function saveHours(form) {
     if (it) return `${it[3]}-${it[2].padStart(2, "0")}-${it[1].padStart(2, "0")}`;
     return /^\d{4}-\d{2}-\d{2}$/.test(s.trim()) ? s.trim() : null;
   }).filter(Boolean))].sort();
-  await saveSettings({ hours, closedDates });
+  await saveSettings({ hours, closedDates, h24: Boolean(form.get("h24")) });
   done("/admin/orari?salvato=1");
 }
 
 export async function saveSite(form) {
   await requireAdmin();
   const patch = {};
-  for (const k of ["name", "tagline", "owner", "vat", "phone", "whatsapp", "email", "address", "city", "heroTitle", "heroText", "about", "conditions"])
+  for (const k of ["name", "tagline", "owner", "vat", "phone", "whatsapp", "email", "address", "city", "heroTitle", "heroText", "about", "conditions", "taglineEn", "heroTitleEn", "heroTextEn", "aboutEn", "conditionsEn"])
     patch[k] = text(form, k, 600);
   if (!patch.name) patch.name = DEFAULTS.name;
-  for (const k of ["colorBrand", "colorInk", "colorSilver"])
-    if (/^#[0-9a-f]{6}$/i.test(text(form, k))) patch[k] = text(form, k);
   const current = await getSettings();
   const logo = await saveImage(form.get("logo"));
   if (logo || form.get("removeLogo")) {

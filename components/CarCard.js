@@ -1,9 +1,13 @@
 import Link from "next/link";
 import CarLine from "./CarLine";
 import { euro } from "@/lib/format";
+import { localePath, pick } from "@/lib/i18n";
+import { spec } from "@/lib/categories";
 
-export default function CarCard({ car }) {
-  const specs = [car.category, car.seats && `${car.seats} posti`, car.transmission, car.fuel].filter(Boolean);
+export default function CarCard({ car, lang }) {
+  const t = pick(lang);
+  const specs = [spec(car.category, lang), car.seats && `${car.seats} ${t("posti", "seats")}`, spec(car.transmission, lang), spec(car.fuel, lang)].filter(Boolean);
+  const description = t(car.description, car.description_en);
   return (
     <article className="car">
       <div className="car-photo">
@@ -12,10 +16,10 @@ export default function CarCard({ car }) {
       <div className="car-body">
         <h3>{car.name}</h3>
         <ul className="specs">{specs.map((s) => <li key={s}>{s}</li>)}</ul>
-        {car.description && <p>{car.description}</p>}
+        {description && <p>{description}</p>}
         <div className="car-foot">
-          <span className="price">{car.price_per_day ? <><b>{euro(car.price_per_day)}</b> al giorno</> : "Prezzo su richiesta"}</span>
-          <Link className="btn btn-ink" href={`/auto?scegli=${car.id}#prenota`}>Prenota</Link>
+          <span className="price">{car.price_per_day ? <><b>{euro(car.price_per_day)}</b> {t("al giorno", "per day")}</> : t("Prezzo su richiesta", "Price on request")}</span>
+          <Link className="btn btn-ink" href={localePath(lang, `/auto?scegli=${car.id}#prenota`)}>{t("Prenota", "Book")}</Link>
         </div>
       </div>
     </article>

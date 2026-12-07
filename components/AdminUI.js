@@ -57,10 +57,9 @@ export function PhotoInput() {
   );
 }
 
-// Logo: toglie i margini a tinta unita e usa quel colore come colore principale.
-export function LogoAndColors({ brand, ink, silver, current }) {
+// Logo: toglie i margini a tinta unita prima di inviarlo.
+export function LogoInput({ current }) {
   const [data, setData] = useState("");
-  const [color, setColor] = useState(brand);
   const [error, setError] = useState("");
 
   async function pick(e) {
@@ -83,8 +82,6 @@ export function LogoAndColors({ brand, ink, silver, current }) {
       const pad = Math.round(Math.max(width, height) * 0.015);
       x1 = Math.max(0, x1 - pad); y1 = Math.max(0, y1 - pad); x2 = Math.min(width - 1, x2 + pad); y2 = Math.min(height - 1, y2 + pad);
       setData(resize(canvas, 800, "image/png", x1, y1, x2 - x1 + 1, y2 - y1 + 1));
-      const saturated = Math.max(...bg.slice(0, 3)) - Math.min(...bg.slice(0, 3)) > 60;
-      if (bg[3] > 200 && saturated) setColor("#" + bg.slice(0, 3).map((n) => n.toString(16).padStart(2, "0")).join(""));
       setError("");
     } catch { setData(""); setError("File non leggibile: usa il logo in PNG o JPG."); }
   }
@@ -97,11 +94,8 @@ export function LogoAndColors({ brand, ink, silver, current }) {
         <input type="hidden" name="logo" value={data} />
       </label>
       {error && <p className="wide error">{error}</p>}
-      {src && <div className="wide"><span className="logo-preview" style={{ background: color }}><img className="logo" src={src} alt="Anteprima logo" /></span></div>}
+      {src && <div className="wide"><span className="logo-preview" style={{ background: "var(--brand)" }}><img className="logo" src={src} alt="Anteprima logo" /></span></div>}
       {current && <label className="wide check"><input type="checkbox" name="removeLogo" /> Rimuovi il logo attuale</label>}
-      <label>Colore principale<input type="color" name="colorBrand" value={color} onChange={(e) => setColor(e.target.value)} /></label>
-      <label>Colore scuro<input type="color" name="colorInk" defaultValue={ink} /></label>
-      <label>Colore chiaro<input type="color" name="colorSilver" defaultValue={silver} /></label>
     </div>
   );
 }

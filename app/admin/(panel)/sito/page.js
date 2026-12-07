@@ -1,4 +1,4 @@
-import { LogoAndColors } from "@/components/AdminUI";
+import { LogoInput } from "@/components/AdminUI";
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { saveSite } from "../../actions";
@@ -13,8 +13,8 @@ export default async function AdminSite({ searchParams }) {
       <h1>Informazioni sito</h1>
       {q.salvato && <p className="saved" role="status">Salvato. Le modifiche sono già sul sito.</p>}
       <form className="panel" action={saveSite} key={JSON.stringify(s)}>
-        <h2>Logo e colori</h2>
-        <LogoAndColors brand={s.colorBrand} ink={s.colorInk} silver={s.colorSilver} current={s.logoId ? `/media/${s.logoId}` : ""} />
+        <h2>Logo</h2>
+        <LogoInput current={s.logoId ? `/media/${s.logoId}` : ""} />
         <h2>Attività e contatti</h2>
         <div className="grid">
           {input("name", "Nome attività")}{input("tagline", "Sottotitolo")}{input("owner", "Titolare")}{input("vat", "Partita IVA")}
@@ -23,6 +23,11 @@ export default async function AdminSite({ searchParams }) {
         <h2>Testi</h2>
         <div className="grid">
           {area("heroTitle", "Titolo grande in home")}{area("heroText", "Testo sotto il titolo")}{area("about", "Presentazione")}{area("conditions", "Cosa serve per noleggiare")}
+        </div>
+        <h2>Testi in inglese</h2>
+        <div className="grid">
+          {input("taglineEn", "Sottotitolo (inglese)")}
+          {area("heroTitleEn", "Titolo grande in home (inglese)")}{area("heroTextEn", "Testo sotto il titolo (inglese)")}{area("aboutEn", "Presentazione (inglese)")}{area("conditionsEn", "Cosa serve per noleggiare (inglese)")}
         </div>
         <div className="actions"><button className="btn btn-brand">Salva modifiche</button></div>
       </form>

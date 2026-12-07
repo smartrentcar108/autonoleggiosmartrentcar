@@ -28,6 +28,10 @@ Senza `DATABASE_URL` usa un database di prova salvato in `.data/`.
 Il piano gratuito *Hobby* di Vercel è riservato all'uso non commerciale: per un'attività serve *Pro*.
 I progetti Supabase gratuiti vanno in pausa dopo un periodo di inattività.
 
+## Lingue e notifiche
+- Italiano su `/`, inglese su `/en`. I testi inglesi si modificano in *Informazioni sito* e nelle schede auto.
+- Notifiche automatiche su WhatsApp: vedi `WHATSAPP.md`.
+
 ## Prima di consegnare
 - Informazioni sito: aggiungi CAP e città, controlla P.IVA, testi e orari (il logo è già inserito: `public/logo.webp`).
 - Auto: sostituisci le tre schede di esempio con la flotta vera (foto, targa, prezzo).
@@ -41,6 +45,6 @@ I progetti Supabase gratuiti vanno in pausa dopo un periodo di inattività.
 - Chiedi recensioni ai clienti dopo la riconsegna.
 
 ## Limiti
-- Le nuove prenotazioni si vedono in `/admin`: il sito non invia email o notifiche.
+- Le notifiche WhatsApp partono solo dopo la configurazione descritta in `WHATSAPP.md`. Il sito non invia email.
 - Solo le prenotazioni **confermate** bloccano le date di un'auto.
 - Una sola password per l'area riservata.

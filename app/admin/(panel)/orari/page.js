@@ -14,6 +14,7 @@ export default async function AdminHours({ searchParams }) {
       {q.salvato && <p className="saved" role="status">Salvato.</p>}
       <p>Lascia vuote le caselle per i momenti di chiusura. Per un orario continuato compila solo le prime due. Le prenotazioni online accettano solo orari di apertura.</p>
       <form className="panel" action={saveHours} key={JSON.stringify([s.hours, s.closedDates])}>
+        <label className="check"><input type="checkbox" name="h24" defaultChecked={s.h24} /> Aperto 24 ore su 24, tutti i giorni (gli orari qui sotto vengono ignorati)</label>
         {DAYS.map((day, i) => (
           <div className="hours-row" key={day}>
             <strong>{day}</strong>

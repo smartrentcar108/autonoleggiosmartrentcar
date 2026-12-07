@@ -37,6 +37,9 @@ create table if not exists bookings (
   created_at timestamptz not null default now()
 );
 
+alter table cars add column if not exists description_en text not null default '';
+alter table bookings add column if not exists lang text not null default 'it';
+
 create table if not exists contract_templates (
   id integer generated always as identity primary key,
   name text not null,
